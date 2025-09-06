@@ -7,16 +7,19 @@ body {
   margin: 0;
 }
 
-#main-buttons {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+#top-button {
   margin-bottom: 20px;
 }
 
 #output {
   margin-bottom: 20px;
+}
+
+#other-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
 }
 
 .icon-button {

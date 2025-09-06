@@ -112,20 +112,23 @@ const data = {
   }
 };
 
-const categories = Object.keys(data);
-const mainContainer = document.getElementById("main-buttons");
+const resetBtn = document.getElementById("reset-button");
+const topContainer = document.getElementById("top-button");
 const output = document.getElementById("output");
+const otherContainer = document.getElementById("other-buttons");
 
-function renderButtons(activeCategory) {
-  mainContainer.innerHTML = "";
+function renderView(activeCategory) {
+  topContainer.innerHTML = "";
+  output.innerHTML = "";
+  otherContainer.innerHTML = "";
+  resetBtn.style.display = "inline-block";
 
-  // Активна кнопка зверху
   const activeBtn = document.createElement("button");
   activeBtn.className = "icon-button selected";
   activeBtn.innerHTML = `<i class="fas ${icons[activeCategory]}"></i> ${activeCategory}`;
-  mainContainer.appendChild(activeBtn);
+  activeBtn.addEventListener("click", () => renderView(activeCategory));
+  topContainer.appendChild(activeBtn);
 
-  // Таблиця
   const entry = data[activeCategory];
   const fields = [
     "Name",
@@ -152,21 +155,38 @@ function renderButtons(activeCategory) {
 
   output.innerHTML = `<div class="vertical-table">${rows}</div>`;
 
-  categories.forEach(category => {
+  Object.keys(data).forEach(category => {
     if (category !== activeCategory) {
       const btn = document.createElement("button");
       btn.className = "icon-button";
       btn.innerHTML = `<i class="fas ${icons[category]}"></i> ${category}`;
-      btn.addEventListener("click", () => renderButtons(category));
-      mainContainer.appendChild(btn);
+      btn.addEventListener("click", () => renderView(category));
+      otherContainer.appendChild(btn);
     }
   });
 }
 
-// Початкове завантаження — показати першу категорію
-renderButtons(categories[0]);
+function resetView() {
+  topContainer.innerHTML = "";
+  output.innerHTML = "";
+  otherContainer.innerHTML = "";
+  resetBtn.style.display = "none";
 
-// Реєстрація service worker
+  Object.keys(data).forEach(category => {
+    const btn = document.createElement("button");
+    btn.className = "icon-button";
+    btn.innerHTML = `<i class="fas ${icons[category]}"></i> ${category}`;
+    btn.addEventListener("click", () => renderView(category));
+    otherContainer.appendChild(btn);
+  });
+}
+
+resetBtn.addEventListener("click", resetView);
+
+// Початкове завантаження
+resetView();
+
+// Service Worker
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('service-worker.js')
     .then(() => console.log('Service Worker registered'))
